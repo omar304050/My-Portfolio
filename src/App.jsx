@@ -47,12 +47,12 @@ function Hero() {
   const y = useTransform(scrollY, [0, 600], [0, -80]);
   const words = ["Frontend", "developer"];
   return (
-    <section id="top" className="relative min-h-screen flex flex-col justify-end px-6 md:px-12 pt-32 pb-10">
+    <section id="top" className="relative flex flex-col justify-start md:justify-end min-h-0 md:min-h-screen px-6 md:px-12 pt-28 pb-14 md:pt-32 md:pb-10">
       <motion.div style={{ y }}>
-        <motion.p {...reveal} className="font-mono text-xs md:text-sm uppercase tracking-widest text-acid mb-6">
+        <motion.p {...reveal} className="font-mono text-xs md:text-sm uppercase tracking-widest text-acid mb-5 mt-6 md:mt-0">
           ● Available for work · Egypt
         </motion.p>
-        <h1 className="font-bold leading-[0.85] tracking-tighter text-[16vw] md:text-[13vw] uppercase">
+        <h1 className="font-bold leading-[0.85] tracking-tighter text-[15vw] md:text-[9vw] xl:text-[8rem] uppercase">
           {words.map((w, i) => (
             <span key={w} className="block overflow-hidden">
               <motion.span
@@ -64,12 +64,12 @@ function Hero() {
           ))}
         </h1>
       </motion.div>
-      <div className="mt-12 grid md:grid-cols-[1fr_auto] gap-8 items-end">
-        <motion.p {...reveal} className="max-w-xl text-lg md:text-xl text-paper/70 leading-snug">
+      <div className="mt-8 md:mt-12 grid md:grid-cols-[1fr_auto] gap-8 items-end">
+        <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }} className="max-w-xl text-base md:text-lg text-paper/70 leading-snug">
           I'm <span className="text-paper">Omar Alalfy</span>. I build fast, clean interfaces in React and Vue:
           dashboards, AI chat apps and a full lab management system.
         </motion.p>
-        <a href="#work" className="font-mono text-xs uppercase tracking-widest flex items-center gap-3 group">
+        <a href="#work" className="hidden md:flex font-mono text-xs uppercase tracking-widest items-center gap-3 group">
           Selected work <span className="inline-block group-hover:translate-y-1 transition text-acid text-xl">↓</span>
         </a>
       </div>
@@ -81,7 +81,7 @@ function Marquee() {
   const row = [...stack, ...stack];
   return (
     <div className="border-y border-paper/15 py-5 overflow-hidden bg-acid text-ink">
-      <div className="marquee flex w-max gap-10 whitespace-nowrap text-3xl md:text-5xl font-bold uppercase tracking-tight">
+      <div className="marquee flex w-max gap-10 whitespace-nowrap text-2xl md:text-3xl font-bold uppercase tracking-tight">
         {row.concat(row).map((s, i) => <span key={i} className="flex gap-10">{s}<span className="font-serif italic font-normal">✦</span></span>)}
       </div>
     </div>
@@ -95,9 +95,9 @@ function Work() {
   const ref = useRef(null);
   const onMove = (e) => { const r = ref.current.getBoundingClientRect(); my.set(e.clientY - r.top - 120); };
   return (
-    <section id="work" className="px-6 md:px-12 py-28 relative">
-      <motion.div {...reveal} className="flex items-end justify-between mb-12">
-        <h2 className="text-5xl md:text-8xl font-bold tracking-tighter uppercase">Work<span className="text-acid">.</span></h2>
+    <section id="work" className="px-6 md:px-12 py-20 relative">
+      <motion.div {...reveal} className="flex items-end justify-between mb-8">
+        <h2 className="text-4xl md:text-6xl font-bold tracking-tighter uppercase">Work<span className="text-acid">.</span></h2>
         <span className="font-mono text-xs text-paper/50">({String(workData.length).padStart(2, "0")})</span>
       </motion.div>
       <div ref={ref} onMouseMove={onMove} onMouseLeave={() => setHover(null)} className="relative border-t border-paper/20">
@@ -105,10 +105,10 @@ function Work() {
           <motion.a
             key={w.title} href={w.link} target="_blank" rel="noreferrer"
             {...reveal} onMouseEnter={() => setHover(i)}
-            className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[80px_1.3fr_1fr_auto] items-center gap-4 md:gap-8 py-7 border-b border-paper/20 hover:px-4 hover:bg-paper hover:text-ink transition-all duration-500"
+            className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[60px_1.3fr_1fr_auto] items-center gap-4 md:gap-8 py-5 border-b border-paper/20 hover:px-4 hover:bg-paper hover:text-ink transition-all duration-500"
           >
             <span className="font-mono text-xs opacity-60">{String(i + 1).padStart(2, "0")}</span>
-            <span className="text-3xl md:text-6xl font-bold tracking-tight uppercase">{w.title}</span>
+            <span className="text-2xl md:text-4xl font-bold tracking-tight uppercase">{w.title}</span>
             <span className="hidden lg:block text-sm opacity-60 max-w-[180px]">{w.description}</span>
             <span className="text-2xl group-hover:rotate-45 transition">↗</span>
           </motion.a>
@@ -136,14 +136,14 @@ function About() {
     ["03", "Ship", "Real projects live on the web, including a full lab management system."],
   ];
   return (
-    <section id="about" className="px-6 md:px-12 py-28 border-t border-paper/15">
+    <section id="about" className="px-6 md:px-12 py-20 border-t border-paper/15">
       <div className="grid lg:grid-cols-[360px_1fr] gap-16">
         <motion.div {...reveal} className="relative w-64 md:w-80 lg:w-full">
           <img src={photo} alt="Omar Alalfy" className="w-full grayscale contrast-110 rounded-sm" />
           <div className="absolute -bottom-4 -right-4 bg-acid text-ink font-mono text-xs uppercase px-3 py-2 rotate-3">Hi, I'm Omar</div>
         </motion.div>
         <div>
-          <motion.h2 {...reveal} className="text-4xl md:text-7xl font-bold tracking-tighter leading-[0.95]">
+          <motion.h2 {...reveal} className="text-3xl md:text-5xl font-bold tracking-tighter leading-[1]">
             Interfaces that feel <span className="font-serif italic font-normal text-acid">alive</span>, code that stays simple.
           </motion.h2>
           <motion.p {...reveal} className="mt-8 max-w-2xl text-lg text-paper/70">
@@ -182,13 +182,13 @@ function Contact() {
   };
   const field = "w-full bg-transparent border-b border-ink/30 py-4 outline-none focus:border-ink placeholder:text-ink/40 text-lg";
   return (
-    <section id="contact" className="bg-paper text-ink px-6 md:px-12 py-28 rounded-t-[2.5rem]">
-      <motion.h2 {...reveal} className="text-[15vw] md:text-[11vw] font-bold tracking-tighter leading-[0.85] uppercase">
+    <section id="contact" className="bg-paper text-ink px-6 md:px-12 py-20 rounded-t-[2.5rem]">
+      <motion.h2 {...reveal} className="text-[15vw] md:text-[8vw] xl:text-[7rem] font-bold tracking-tighter leading-[0.85] uppercase">
         Let's <span className="font-serif italic font-normal">talk</span><span className="text-[#7a9a00]">.</span>
       </motion.h2>
-      <div className="grid md:grid-cols-2 gap-16 mt-16">
+      <div className="grid md:grid-cols-2 gap-16 mt-10">
         <motion.div {...reveal}>
-          <a href={`mailto:${EMAIL}`} className="text-2xl md:text-4xl font-bold underline decoration-2 underline-offset-8 break-all">{EMAIL}</a>
+          <a href={`mailto:${EMAIL}`} className="text-xl md:text-3xl font-bold underline decoration-2 underline-offset-8 break-all">{EMAIL}</a>
           <div className="flex gap-3 flex-wrap mt-10">
             {links.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-widest border border-ink rounded-full px-5 py-2.5 hover:bg-ink hover:text-paper transition">{n} ↗</a>)}
           </div>

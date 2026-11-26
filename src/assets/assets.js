@@ -81,36 +81,48 @@ export const assets = {
 
 export const workData = [
   {
+    title: "Alalfy Lab",
+    description: "Lab management system (React)",
+    bgImage: "/alalfy-lab.png",
+    link: "https://alalfy-lab-1010.vercel.app",
+  },
+  {
+    title: "Accountack",
+    description: "Accounting platform (Vue, at Youtiva)",
+    bgImage: "/accountack.png",
+    link: "https://stage.client.accountack.com",
+  },
+  {
     title: "E-commerce App",
     description: "Fresh Cart",
     bgImage: "/eco.png",
-    link:"https://e-commerce-app-delta-coral.vercel.app"
-  },
-  {
-    title: "Devfolio Website",
-    description: "html and css template",
-    bgImage: "/devl.png",
-    link:"https://omar304050.github.io/Bootstrap-responsive-web-site/#"
+    link: "https://e-commerce-app-delta-coral.vercel.app",
   },
   {
     title: "Angora",
-    description: "Full Responsive Website",
+    description: "Fully responsive website (Bootstrap)",
     bgImage: "/Angora.png",
-    link:"https://omar304050.github.io/full-responsive-website-using-bootstrap-framwork/"
+    link: "https://omar304050.github.io/full-responsive-website-using-bootstrap-framwork/",
+  },
+  {
+    title: "Devfolio",
+    description: "Responsive HTML and CSS template",
+    bgImage: "/devl.png",
+    link: "https://omar304050.github.io/Bootstrap-responsive-web-site/#",
   },
   {
     title: "Weather App",
-    description: "Weather App Using html , css and Js",
+    description: "HTML, CSS and JavaScript",
     bgImage: "/wehther.png",
-    link:"https://omar304050.github.io/Weather-App/"
+    link: "https://omar304050.github.io/Weather-App/",
   },
 ];
 
 export const serviceData = [
   {
     icon: assets.web_icon,
-    title: "Web design",
-    description: "Web development is the process of building, programming...",
+    title: "Web development",
+    description: "Building responsive, accessible web interfaces from design to production.",
     link: "",
   },
   {
@@ -122,7 +134,7 @@ export const serviceData = [
   },
   {
     icon:assets.js,
-    title: "java Script",
+    title: "JavaScript",
     description:
       "JavaScript is a versatile programming language used mainly for web development. It enables dynamic interactions, manipulates the DOM, handles events, and works with APIs.",
     link: "",
@@ -140,21 +152,21 @@ export const infoList = [
   {
     icon: assets.code_icon,
     iconDark: assets.code_icon_dark,
-    title: "Languages",
-    description: "HTML, CSS, JavaScript React Js, Next Js",
+    title: "Skills",
+    description: "HTML, CSS, JavaScript, React, Vue",
     
   },
   {
     icon: assets.edu_icon,
     iconDark: assets.edu_icon_dark,
     title: "Education",
-    description: "B.Tech in Computer Science",
+    description: "Engineering, Ain Shams University",
   },
   {
     icon: assets.project_icon,
     iconDark: assets.project_icon_dark,
     title: "Projects",
-    description: "Built more than 5 projects",
+    description: "Built 6+ projects",
   },
 ];
 
